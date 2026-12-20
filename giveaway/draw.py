@@ -26,7 +26,7 @@ What this script does:
 
 The bytes that are hashed: every line exactly as published, joined by a single
 line feed (0x0A), with one more line feed after the last line, as UTF-8 with no
-byte order mark. This script strips blank lines and Windows line endings first,
+byte order mark. This script drops a byte order mark, blank lines and Windows line endings first,
 so a copy saved on any system gives the same hash. If you hash the published
 file directly (sha256sum, certutil), you get the same value as long as your
 copy still has Unix line endings.
@@ -87,7 +87,7 @@ def pick(randomness, n, alternates=2):
 def main(argv):
     if len(argv) != 3 or not argv[2].isdigit():
         sys.exit(__doc__)
-    with open(argv[1], encoding="utf-8") as f:
+    with open(argv[1], encoding="utf-8-sig") as f:
         lines = [ln.strip() for ln in f if ln.strip()]
     if not lines:
         sys.exit("the list is empty")
