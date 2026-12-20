@@ -1,0 +1,3 @@
+# Published hashes cover these exact bytes: never convert their line endings.
+giveaway/draw.py -text
+giveaway/*.txt -text
