@@ -72,7 +72,7 @@
 
   <h2>What a shared receipt carries</h2>
   <p>
-    Long-press any entry in <code>Settings &rarr; Audio diagnostics &rarr; Receipts</code> and share it.
+    Tap any entry in <code>Settings &rarr; Audio diagnostics &rarr; Receipts</code> to open it, then tap <strong>Share</strong>.
     The plain-text export includes these fields:
   </p>
   <dl class="fields">
@@ -84,7 +84,7 @@
       Equal to Capture bytes on a full capture.</dd></div>
     <div><dt>Capture SHA-256</dt><dd>Hash over every byte the iso pipe shipped, in shipping order.</dd></div>
     <div><dt>Source SHA-256</dt><dd>Hash over the same file re-decoded on-device and laid out in the
-      identical byte format. On a <strong>BIT-IDENTICAL &#10003;</strong> receipt the two hashes are the
+      identical byte format. On a <strong>BIT-IDENTICAL</strong> receipt the two hashes are the
       same value &mdash; and that value is what you can recompute here.</dd></div>
   </dl>
 
@@ -127,7 +127,7 @@ Get-FileHash pcm.raw -Algorithm SHA256</code></pre>
   </p>
   <pre><code>flac -d -c --force-raw-format --endian=little --sign=signed track.flac | sha256sum</code></pre>
   <p>
-    For a <strong>PARTIAL &#9684;</strong> receipt, hash only the prefix the capture covered
+    For a <strong>PARTIAL</strong> receipt, hash only the prefix the capture covered
     (the receipt's <em>Source bytes</em> count):
   </p>
   <pre><code>ffmpeg -i track.flac -f s16le - | head -c &lt;source bytes&gt; | sha256sum</code></pre>
@@ -170,7 +170,7 @@ ffmpeg -i track.flac -f s16le - | md5sum</code></pre>
     If those agree, the PCM you just hashed is certified by the file's own encoder &mdash; a third
     implementation that has never heard of Meringo. The in-app verify pass holds itself to the same
     standard: on FLAC it recomputes this embedded signature while it decodes, and only a decode
-    certified that way is allowed to condemn a capture as <strong>NOT BIT-IDENTICAL &#10007;</strong>.
+    certified that way is allowed to condemn a capture as <strong>NOT BIT-IDENTICAL</strong>.
   </p>
 
   <h2>What this proves &mdash; and what it can't</h2>
