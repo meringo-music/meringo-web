@@ -103,7 +103,8 @@ INDEX_REL = "index.html"
 # of thing a human should eyeball before it ships. Normalised form is what
 # html.unescape + whitespace-collapse produces (so &#10003; is a literal check).
 ALLOWED_VERDICTS = {
-    "BIT-IDENTICAL ✓",
+    "BIT-IDENTICAL ✓",  # as printed up to 1.36.0
+    "BIT-IDENTICAL",    # as printed from 1.37.0
     "NOT BIT-IDENTICAL",
     "INCONCLUSIVE",
 }
