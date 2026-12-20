@@ -433,8 +433,8 @@ html {
 
 <main id="content">
 
-<!-- ─── GIVEAWAY: live January 5 to 13, 2027 ─── -->
-<aside class="m-give" aria-label="Giveaway">
+<!-- ─── GIVEAWAY: shown by the script at the end only while entries are open ─── -->
+<aside class="m-give" aria-label="Giveaway" hidden>
   <div class="h-wrap"><p>Giveaway, US only, 18+: win a sealed Moondrop Old Fashioned. Free to enter until Monday, January 11. <a class="h-link" href="/giveaway/">Rules and how to enter</a></p></div>
 </aside>
 
@@ -1267,6 +1267,14 @@ document.querySelectorAll('.philosophy-mascot').forEach(m => {
   });
 });
 
+
+// Giveaway line: show it only while entries are open,
+// Jan 5, 2027, 9:00 a.m. ET (14:00 UTC) to Jan 11, 11:59 p.m. ET (04:59 UTC Jan 12).
+(() => {
+  const g = document.querySelector('.m-give');
+  const now = Date.now();
+  if (g && now >= Date.UTC(2027, 0, 5, 14, 0) && now < Date.UTC(2027, 0, 12, 5, 0)) g.hidden = false;
+})();
 </script>
 
 </body>
