@@ -115,6 +115,10 @@ html {
   padding: 0 var(--space-6);
 }
 
+/* The giveaway line, January 5 to 13, 2027. Remove it with its markup after the draw. */
+.m-give { border-bottom: 1px solid var(--color-rule); }
+.m-give p { margin: 0; padding-block: 12px; font: 400 var(--t-small)/var(--lh-small) var(--font-ui); text-wrap: pretty; }
+
 /* The mascot's shared gradients, out of the flow */
 .m-defs { position: absolute; }
 
@@ -428,6 +432,11 @@ html {
 </svg>
 
 <main id="content">
+
+<!-- ─── GIVEAWAY: live January 5 to 13, 2027 ─── -->
+<aside class="m-give" aria-label="Giveaway">
+  <div class="h-wrap"><p>Giveaway, US only, 18+: win a sealed Moondrop Old Fashioned. Free to enter until Monday, January 11. <a class="h-link" href="/giveaway/">Rules and how to enter</a></p></div>
+</aside>
 
 <!-- ─── HERO: the ledger ─── -->
 <section class="m-hero h-plate" id="hero">
