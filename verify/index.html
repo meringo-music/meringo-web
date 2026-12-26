@@ -108,29 +108,29 @@
     Any recent <a href="https://ffmpeg.org/" rel="noopener">ffmpeg</a> build reproduces the layout
     directly. Receipt says 16-bit:
   </p>
-  <pre><code>ffmpeg -i track.flac -f s16le - | sha256sum</code></pre>
+  <pre tabindex="0"><code>ffmpeg -i track.flac -f s16le - | sha256sum</code></pre>
   <p>
     Receipt says 24-bit &mdash; one command covers both a native 24-bit file and a 16-bit file in a
     24-bit slot, because ffmpeg's own 16&rarr;24 conversion is the same zero-padded shift:
   </p>
-  <pre><code>ffmpeg -i track.flac -f s24le - | sha256sum</code></pre>
+  <pre tabindex="0"><code>ffmpeg -i track.flac -f s24le - | sha256sum</code></pre>
   <p>
     A 32-bit slot is <code>-f s32le</code>. On Windows, write the raw stream to a file and hash it
     with PowerShell:
   </p>
-  <pre><code>ffmpeg -i track.flac -f s16le pcm.raw
+  <pre tabindex="0"><code>ffmpeg -i track.flac -f s16le pcm.raw
 Get-FileHash pcm.raw -Algorithm SHA256</code></pre>
   <p>
     (PowerShell prints the digest in uppercase; the receipt is lowercase &mdash; compare
     case-insensitively.) Don't want to trust ffmpeg either? Xiph's own reference decoder produces
     the identical stream for a FLAC at its native width &mdash; a wholly separate decoder lineage:
   </p>
-  <pre><code>flac -d -c --force-raw-format --endian=little --sign=signed track.flac | sha256sum</code></pre>
+  <pre tabindex="0"><code>flac -d -c --force-raw-format --endian=little --sign=signed track.flac | sha256sum</code></pre>
   <p>
     For a <strong>PARTIAL</strong> receipt, hash only the prefix the capture covered
     (the receipt's <em>Source bytes</em> count):
   </p>
-  <pre><code>ffmpeg -i track.flac -f s16le - | head -c &lt;source bytes&gt; | sha256sum</code></pre>
+  <pre tabindex="0"><code>ffmpeg -i track.flac -f s16le - | head -c &lt;source bytes&gt; | sha256sum</code></pre>
   <p>
     The digest must equal the receipt's hashes, character for character. This works for anything
     lossless that ffmpeg can decode &mdash; FLAC, ALAC, WAV.
@@ -146,7 +146,7 @@ Get-FileHash pcm.raw -Algorithm SHA256</code></pre>
     before you run it.
   </p>
   <a class="download" href="meringo-verify.py" download>&darr; meringo-verify.py</a>
-  <pre><code>$ python meringo-verify.py track.flac --bit-depth 24 --expect 759dd46d&hellip;
+  <pre tabindex="0"><code>$ python meringo-verify.py track.flac --bit-depth 24 --expect 759dd46d&hellip;
   file         : track.flac
   layout       : 24-bit little-endian, channels interleaved
                  (16-bit source, zero-padded low byte)
@@ -162,7 +162,7 @@ Get-FileHash pcm.raw -Algorithm SHA256</code></pre>
     long before any receipt existed. Compare the file's embedded signature against an independent
     decode at the file's native width:
   </p>
-  <pre><code><span class="cm"># the signature the encoder wrote into the file</span>
+  <pre tabindex="0"><code><span class="cm"># the signature the encoder wrote into the file</span>
 metaflac --show-md5sum track.flac
 <span class="cm"># an independent decode, hashed the same way (16-bit file shown)</span>
 ffmpeg -i track.flac -f s16le - | md5sum</code></pre>

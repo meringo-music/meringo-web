@@ -528,7 +528,7 @@ html {
         <p>Meringo gives you a dual-lens library: an <strong>On device</strong> lens for your local FLAC and ALAC files, and a <strong>Server</strong> lens that spans Jellyfin and servers that speak the Subsonic or OpenSubsonic API.</p>
         <p>Each lens stands on its own — toggle, search, and sort within the world you're in. But when the same recording lives on more than one source, Meringo collapses the duplicate intelligently: <em>on device wins over Jellyfin wins over Subsonic</em>, matched by MusicBrainz Recording ID, ISRC, a metadata tuple, or an acoustic-fingerprint twin link when the tags disagree. An <code>&#8853; Also on the server</code> banner on the Album page tells you when the other lens holds a copy too — and offers a one-tap switch to it. Quality chips on every album — <code>ULTRA</code> for 24-bit at 88.2 kHz and up, <code>HD</code> for the rest of hi-res, <code>LOSSLESS</code> for CD-spec — round out the rack at a glance.</p>
         <h3 class="h-h3 m-sub" id="showcase-servers">Jellyfin. Or a server that speaks Subsonic.</h3>
-        <p>Two paths into the same shared library. Jellyfin gets first-class treatment. A server that speaks the Subsonic or OpenSubsonic API gets the same fidelity-first connection posture: bit-perfect direct play, no transcoding, <em>password never stored beyond the hash derived from it</em>. URL, username, password, Connect. Set it once.</p>
+        <p>Two paths into the same shared library. Meringo asks the server for the file itself, not a converted copy, and it keeps a sign-in token or a hash, <em>never your password</em>. URL, username, password, Connect. Set it once. Two things it can&rsquo;t do yet: save server albums to your phone, or show the playlists you made on the server.</p>
         <p>Connect both at the same time if you have both. The library collapses twin recordings to a single entry across all three sources (on device + Jellyfin + Subsonic) using the MusicBrainz &rarr; ISRC &rarr; metadata tuple &rarr; Chromaprint match chain. Same dedup rules everywhere.</p>
       </div>
     </div>
@@ -596,15 +596,15 @@ html {
         <p>Below the graph: <strong>Pink noise</strong> and <strong>Sine sweep</strong> test signals routed through the active EQ bands. Drag a band&rsquo;s dot on the graph, step it one increment at a time, or type an exact value &mdash; and hear the test tone reshape in real time — the same headphone-calibration workflow Pro Tools and iZotope expose in studio plugins, one tap deep. <strong>Phase mode</strong> toggles between minimum-phase (zero latency) and 1025-tap linear-phase FIR (constant group delay across frequency) without rebuilding your tuning.</p>
         <h3 class="h-h3 m-sub" id="chapter-4">The Tuning Vault</h3>
         <p>Every signature you build in the Workbench lands in the Tuning Vault, alongside the baseline. Recall a curve with one tap. Keep a new one with <strong>Save signature</strong>.</p>
-        <p>Import 10-band AutoEQ parametric strings or your own CSV / JSON profile files directly. The <em>None (pure Meringo)</em> baseline is always one tap away — flat response, all bands zeroed, no signature applied. The honest reference.</p>
+        <p>Import 10-band AutoEQ parametric strings or your own CSV profile files directly. The <em>None (pure Meringo)</em> baseline is always one tap away — flat response, all bands zeroed, no signature applied. The honest reference.</p>
         <p><strong>Your Rack</strong> is the organising layer that sits on top of the Tuning Vault. List the headphones you actually tune for (brand, model, over- or in-ear); tag each new signature with the pair it was built for; recall every signature for a single headphone in one tap. The per-headphone screen carries an <strong>A/B Compare</strong> picker — pick two signatures, drop straight into the Workbench with both already cued up into Slots A and B. If a headphone you add has a bundled correction, its page offers it in one tap — a measured preset by <strong>oratory1990</strong>, bundled offline via the OPRA project — three taps from <em>new headphone in my collection</em> to <em>calibrated tuning loaded.</em></p>
         <blockquote class="h-quote m-quote"><p>Flat response. All bands zeroed. No signature applied.</p><cite>The app, describing the None (pure Meringo) baseline</cite></blockquote>
         <p>And when you want to know whether you can <em>actually hear</em> the difference — not believe it, <em>hear</em> it — <strong>Blind Duel</strong> puts your ears on the record. The app hides the graph, hides which slot is which, and runs a proper blind ABX: each trial secretly assigns a hidden X to slot A or B, you switch freely between all three, and you make the call. Level-matching is forced on for the whole duel (it&rsquo;s modeled from each curve&rsquo;s RMS — a model, not a measurement, and the receipt says so), the running score stays hidden by default because a visible tally quietly biases the next call, and the verdict is an exact one-tailed binomial with a ten-trial floor — a lucky handful is not a verdict. The receipt even discloses its own weaknesses: abandoned runs, whether the tally was revealed mid-duel. We haven&rsquo;t found another mobile player that runs a blind, level-matched test on your headphone corrections. When you fail to hear a difference, Meringo prints it. That&rsquo;s the point.</p>
       </div>
     </div>
     <figure class="h-exhibit m-exhibit">
-      <picture><source srcset="assets/screens/workbench.webp" type="image/webp"><img src="assets/screens/workbench.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Workbench — 10-band parametric EQ showing an active V-shaped curve (bass lift, midrange scoop, treble lift) drawn across a &plusmn;24 dB graph from 20 Hz to 20 kHz, with the ten band handles on the curve and the band buttons below. Slot A engaged, engine toggle on"></picture>
-      <figcaption class="h-stamp">The Workbench with a V-shaped curve: bass lift, a scooped midrange and treble lift, on a ±24 dB graph.</figcaption>
+      <picture><source srcset="assets/screens/workbench.webp" type="image/webp"><img src="assets/screens/workbench.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Workbench — 10-band parametric EQ showing an active V-shaped curve (bass lift, midrange scoop, treble lift) drawn across a graph from 20 Hz to 20 kHz, with the ten band handles on the curve and the band buttons below. Slot A engaged, engine toggle on"></picture>
+      <figcaption class="h-stamp">The Workbench with a V-shaped curve: bass lift, a scooped midrange and treble lift.</figcaption>
     </figure>
   </div>
 </section>
@@ -894,7 +894,7 @@ html {
   <div class="container">
     <p class="section-label">Legal</p>
     <h2 class="section-title legal-title">Privacy Policy</h2>
-    <p class="privacy-effective">EFFECTIVE DATE: May 26, 2026 &nbsp;·&nbsp; MERINGO LABS LLC<br>Last updated: December 20, 2026</p>
+    <p class="privacy-effective">EFFECTIVE DATE: May 26, 2026 &nbsp;·&nbsp; MERINGO LABS LLC<br>Last updated: December 26, 2026</p>
 
     <div class="privacy-hero">
       <div class="privacy-hero-copy">
