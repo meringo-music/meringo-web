@@ -19,6 +19,46 @@
  "mainEntity": [
   {
    "@type": "Question",
+   "name": "What is a DAC, and do I need one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A DAC turns the numbers in a music file into the signal your headphones play. Your phone already has one inside, and so does every pair of Bluetooth earbuds. A USB DAC is a separate one that plugs into the phone’s USB port and takes wired headphones. You don’t need one to use Meringo. It plays through your phone’s speaker or your earbuds like any other player, with the same library, lyrics and equalizer. A USB DAC adds the part this site makes a fuss about: Meringo can drive it directly instead of going through Android’s mixer, and can hand you a receipt of what it sent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my DAC work if it isn’t listed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Probably. Meringo doesn’t need to know your model. If the DAC speaks standard USB audio, Meringo sets it to your track’s sample rate, reads back what the DAC says it did, and plays. Three have a published receipt so far: the Fosi DS2, the Qudelix 5K and the Jcally JM6 Pro. If your DAC can’t play a track’s sample rate, Meringo skips that track and tells you why, rather than converting it. One known bad fit is Apple’s USB-C headphone adapter. On a phone, Meringo plays that one through Android instead. The trial runs seven days, so you can find out with your own DAC before you pay anything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What controls the volume?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On the phone’s speaker, earbuds or Bluetooth, Android does, as with any app. When Meringo drives a USB DAC directly, your volume keys move the DAC’s own volume control, and the music’s numbers are left alone. Each time you connect one it starts very quiet, no louder than −54 dB, so you turn it up and not down. Some small dongles have no volume control at all. Those play at full level, and neither Android nor Meringo can turn them down, even at zero. The first time Meringo meets one, it holds the music and asks you. Turn your amp or headphones down before you say yes, or unplug."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My player already drives my DAC. What’s different?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Maybe nothing you need. If your player drives the DAC itself and you never wonder whether it does it right, you have what you came for. What Meringo adds is a way to check. Turn on Verified Capture and it hashes every byte it sent to the DAC, hashes your file decoded a second time, and shows you both. We looked in October 2026 and found no other player that hands you a receipt like that. While a track plays, one badge says what is happening to the sound: BIT-PERFECT, or the reason it isn’t, such as EQd or RESAMPLED. And Blind Duel tests whether you can really hear the difference between two of your own tunings. When you can’t, it says so. The trial is seven days. Play the same files in both and see which one you reach for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What works with my Jellyfin or Subsonic server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Works today: browsing and searching your server’s library, gapless albums, lyrics from Jellyfin, and the file itself rather than a converted copy. If the server converts it anyway, the badge says TRANSCODED. Doesn’t work yet: saving server albums to your phone, the playlists you made on the server, sending your ratings and plays back to it, and casting to a speaker. In the car, Android Auto shows only the music on your phone, but server albums still play over Bluetooth."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does Meringo play DSD (.dsf / .dff) files?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -78,7 +118,7 @@
    "name": "How do I install Meringo? Is it on the Play Store?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes — Meringo is on the Google Play Store. New users get a 7-day free trial of the full app, then $9.99, once. No subscription, no ads, no premium tier locked behind a second purchase. If you switch phones or reinstall later, your purchase restores automatically — Google tracks the entitlement against the Google account you bought with. Settings → Purchase → Restore purchase if it doesn't trigger on its own. If you'd rather just follow along — or chat about audio gear, bug reports, feature ideas — email Adam directly at support@meringo.app."
+    "text": "Yes — Meringo is on the Google Play Store. New users get a 7-day free trial of the full app, then $9.99, once. No subscription, no ads, no premium tier locked behind a second purchase. Nothing is charged unless you buy. After the seven days the app stops at its purchase screen, and your library, playlists and receipts are kept. If you switch phones or reinstall later, your purchase restores automatically — Google tracks the entitlement against the Google account you bought with. Settings → Purchase → Restore purchase if it doesn't trigger on its own. If you'd rather just follow along — or chat about audio gear, bug reports, feature ideas — email Adam directly at support@meringo.app."
    }
   },
   {
@@ -172,8 +212,8 @@
     </a>
     <nav class="h-nav" aria-label="Site">
       <ul>
-        <li><a href="/verify/">Verify</a></li>
-        <li><a href="/receipts/">Receipts</a></li>
+        <li><a href="/#what-it-does">What it does</a></li>
+        <li><a href="/receipts/">Proof</a></li>
         <li><a href="/faq/" aria-current="page">Questions</a></li>
         <li><a href="https://play.google.com/store/apps/details?id=app.meringo&amp;referrer=utm_source%3Dmeringo.app%26utm_medium%3Dweb%26utm_campaign%3Dsite_nav" target="_blank" rel="noopener">Get it</a></li>
       </ul>
@@ -186,6 +226,45 @@
   <p class="page-label">Asked &amp; Answered</p>
   <h1>A few things worth knowing.</h1>
   <div class="m-faq-list">
+  <details class="h-details" id="faq-dac">
+    <summary>What is a DAC, and do I need one?</summary>
+    <div class="h-prose">
+      <p>A DAC turns the numbers in a music file into the signal your headphones play. Your phone already has one inside, and so does every pair of Bluetooth earbuds. A USB DAC is a separate one that plugs into the phone&rsquo;s USB port and takes wired headphones.</p>
+      <p>You don&rsquo;t need one to use Meringo. It plays through your phone&rsquo;s speaker or your earbuds like any other player, with the same library, lyrics and equalizer. A USB DAC adds the part this site makes a fuss about: Meringo can drive it directly instead of going through Android&rsquo;s mixer, and can hand you <a href="/receipts/">a receipt</a> of what it sent.</p>
+    </div>
+  </details>
+  <details class="h-details" id="faq-any-dac">
+    <summary>Will my DAC work if it isn&rsquo;t listed?</summary>
+    <div class="h-prose">
+      <p>Probably. Meringo doesn&rsquo;t need to know your model. If the DAC speaks standard USB audio, Meringo sets it to your track&rsquo;s sample rate, reads back what the DAC says it did, and plays. Three have a published receipt so far: the <a href="/dac/fosi-ds2/">Fosi DS2</a>, the <a href="/dac/qudelix-5k/">Qudelix 5K</a> and the <a href="/dac/jcally-jm6-pro/">Jcally JM6 Pro</a>.</p>
+      <p>If your DAC can&rsquo;t play a track&rsquo;s sample rate, Meringo skips that track and tells you why, rather than converting it. One known bad fit is Apple&rsquo;s USB-C headphone adapter. On a phone, Meringo plays that one through Android instead.</p>
+      <p>The trial runs seven days, so you can find out with your own DAC before you pay anything.</p>
+    </div>
+  </details>
+  <details class="h-details" id="faq-volume">
+    <summary>What controls the volume?</summary>
+    <div class="h-prose">
+      <p>On the phone&rsquo;s speaker, earbuds or Bluetooth, Android does, as with any app.</p>
+      <p>When Meringo drives a USB DAC directly, your volume keys move the DAC&rsquo;s own volume control, and the music&rsquo;s numbers are left alone. Each time you connect one it starts very quiet, no louder than &minus;54&nbsp;dB, so you turn it up and not down.</p>
+      <p>Some small dongles have no volume control at all. Those play at full level, and neither Android nor Meringo can turn them down, even at zero. The first time Meringo meets one, it holds the music and asks you. Turn your amp or headphones down before you say yes, or unplug.</p>
+    </div>
+  </details>
+  <details class="h-details" id="faq-difference">
+    <summary>My player already drives my DAC. What&rsquo;s different?</summary>
+    <div class="h-prose">
+      <p>Maybe nothing you need. If your player drives the DAC itself and you never wonder whether it does it right, you have what you came for.</p>
+      <p>What Meringo adds is a way to check. Turn on <strong>Verified Capture</strong> and it hashes every byte it sent to the DAC, hashes your file decoded a second time, and shows you both. We looked in October 2026 and found no other player that hands you a receipt like that.</p>
+      <p>While a track plays, one badge says what is happening to the sound: <code>BIT-PERFECT</code>, or the reason it isn&rsquo;t, such as <code>EQd</code> or <code>RESAMPLED</code>. And <strong>Blind Duel</strong> tests whether you can really hear the difference between two of your own tunings. When you can&rsquo;t, it says so.</p>
+      <p>The trial is seven days. Play the same files in both and see which one you reach for.</p>
+    </div>
+  </details>
+  <details class="h-details" id="faq-server">
+    <summary>What works with my Jellyfin or Subsonic server?</summary>
+    <div class="h-prose">
+      <p>Works today: browsing and searching your server&rsquo;s library, gapless albums, lyrics from Jellyfin, and the file itself rather than a converted copy. If the server converts it anyway, the badge says <code>TRANSCODED</code>.</p>
+      <p>Doesn&rsquo;t work yet: saving server albums to your phone, the playlists you made on the server, sending your ratings and plays back to it, and casting to a speaker. In the car, Android Auto shows only the music on your phone, but server albums still play over Bluetooth.</p>
+    </div>
+  </details>
   <details class="h-details" id="faq-dsd">
     <summary>Does Meringo play DSD (.dsf / .dff) files?</summary>
     <div class="h-prose">
@@ -248,7 +327,7 @@
   <details class="h-details" id="faq-install">
     <summary>How do I install Meringo? Is it on the Play Store?</summary>
     <div class="h-prose">
-      <p>Yes — Meringo is on the Google Play Store. New users get a 7-day free trial of the full app, then $9.99, once. No subscription, no ads, no premium tier locked behind a second purchase.</p>
+      <p>Yes — Meringo is on the Google Play Store. New users get a 7-day free trial of the full app, then $9.99, once. No subscription, no ads, no premium tier locked behind a second purchase. Nothing is charged unless you buy. After the seven days the app stops at its purchase screen, and your library, playlists and receipts are kept.</p>
       <p>If you switch phones or reinstall later, your purchase restores automatically — Google tracks the entitlement against the Google account you bought with. <strong>Settings &rarr; Purchase &rarr; Restore purchase</strong> if it doesn't trigger on its own.</p>
       <p>If you'd rather just follow along — or chat about audio gear, bug reports, feature ideas — email Adam directly at <a href="mailto:support@meringo.app">support@meringo.app</a>.</p>
     </div>
@@ -316,6 +395,7 @@
   <h2>Longer answers, about Android and USB DACs</h2>
   <p>&rarr; <a href="/usb-dac-android-app/">What Android app should I use with my USB DAC?</a></p>
   <p>&rarr; <a href="/does-android-resample/">Does Android resample my music?</a></p>
+  <p>&rarr; <a href="/check-bit-perfect/">How do I check if my player is bit-perfect?</a></p>
   <p>&rarr; <a href="/android-14-usb-lossless/">What Android 14&rsquo;s &ldquo;USB lossless&rdquo; actually means</a></p>
   <p>&rarr; <a href="/usb-dacs-that-show-the-rate/">Which USB DACs show the rate they receive?</a></p>
 </main>

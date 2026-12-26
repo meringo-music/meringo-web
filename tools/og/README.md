@@ -5,7 +5,7 @@
 
 The card uses only this site's own files: the house kit (`/colors_and_type.css`, `/house.css`)
 and its self-hosted fonts. Every word on it is already on the home page: the brand line from the
-header, the band's headline and price, and the hero's receipt, hash for hash.
+header, the hero's headline and receipt, hash for hash, and the band's price.
 
 ## Rendering it
 
@@ -30,7 +30,7 @@ Look at the PNG before committing it, and keep it under 200 KB.
 
 ## When to render it again
 
-- The hero's receipt, the band's headline or the price changes on the home page.
+- The hero's headline or receipt, or the price, changes on the home page.
 - The house kit changes its plate, gold or type.
 
 If what the card shows changes, change the `og:image:alt` text on the home page to match.

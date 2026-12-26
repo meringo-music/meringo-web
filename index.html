@@ -13,12 +13,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Meringo — bit-perfect music for Android phones and DAPs, with a receipt you can check">
+<meta property="og:image:alt" content="For the music you own. Meringo, a music player for Android, with a receipt you can check">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meringo, a music player for Android that proves it’s bit-perfect">
 <meta name="twitter:description" content="Meringo is a music player for Android. It can drive your USB DAC or dongle at each track’s native rate, then hand you a SHA-256 receipt you can check yourself. $9.99, once.">
 <meta name="twitter:image" content="https://meringo.app/assets/og.png">
-<meta name="twitter:image:alt" content="Meringo — bit-perfect music for Android phones and DAPs, with a receipt you can check">
+<meta name="twitter:image:alt" content="For the music you own. Meringo, a music player for Android, with a receipt you can check">
 
 <script type="application/ld+json">
 {
@@ -124,9 +124,9 @@ html {
 
 /* ─────────────────────────────────
    HERO — the ledger, on the velvet plate (house-kit: .h-plate, .h-ledger)
-   One column: the H1 at full measure, the receipt as ruled rows with the
-   hashes right-aligned like amounts, the verdict where a total goes, and
-   the action and the price in the last row.
+   The H1, then the receipt as ruled rows with the hashes right-aligned like
+   amounts, the verdict where a total goes, and the action and the price in
+   the last row. Now Playing sits beside it, or under it on a phone.
 ───────────────────────────────── */
 .m-hero { padding-block: 28px 40px; }
 .m-h1 { max-width: 21em; }
@@ -134,12 +134,16 @@ html {
 .m-receipt { margin-top: 26px; }
 .m-receipt .h-stamp { margin: 0 0 8px; color: var(--color-text-1); }
 .m-ledger td:last-child { text-align: right; }
-.m-ledger td.m-where { color: var(--color-text-1); }
 .m-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 0 0; }
 .m-price { margin: 0; max-width: 34ch; font: 400 var(--t-small)/1.45 var(--font-ui); color: var(--color-text-1); }
 .m-price b { font-weight: 600; color: var(--color-text-0); }
+.m-shot { max-width: 320px; margin-top: 40px; }
+.m-shot img { width: 100%; }
 @media (min-width: 960px) {
   .m-hero { padding-block: 36px 40px; }
+  .m-hero .h-wrap { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) 320px; column-gap: 72px; }
+  .m-hero .h-wrap > * { grid-column: 1; }
+  .m-hero .m-shot { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
   .m-lead { max-width: 46ch; }
   .m-ledger th { width: 11em; }
 }
@@ -147,17 +151,17 @@ html {
   /* Tighter on phones, so the button lands in the first screen at 360 x 800 */
   .m-hero { padding-block: 20px 32px; }
   .m-receipt { margin-top: 18px; }
-  .m-ledger tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-rule); }
+  .m-ledger tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-rule); }
   .m-ledger tr:last-child { border-bottom: 1px solid var(--color-rule); }
   .m-ledger th, .m-ledger td { padding: 0; border: 0 !important; }
-  .m-ledger th { grid-column: 1 / -1; }
+  .m-ledger th { white-space: normal; }
 }
 
-/* What it plays, what it runs on, what it needs */
+/* What it does, what it runs on, what it needs */
 .m-label { padding-block: 28px; }
 .m-label dl { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px 16px; max-width: 760px; margin: 0; }
 .m-label dt { padding-top: 2px; font: 500 var(--t-meta)/1.5 var(--font-ui); color: var(--color-text-1); }
-.m-label dd { margin: 0; font: 400 var(--t-small)/1.5 var(--font-ui); }
+.m-label dd { margin: 0; font: 400 var(--t-small)/1.5 var(--font-ui); text-wrap: pretty; }
 
 /* ─────────────────────────────────
    THE BODY — house chapters (house-kit: .h-chapter, .h-prose, .h-exhibit,
@@ -403,8 +407,8 @@ html {
     </a>
     <nav class="h-nav" aria-label="Site">
       <ul>
-        <li><a href="/verify/">Verify</a></li>
-        <li><a href="/receipts/">Receipts</a></li>
+        <li><a href="/#what-it-does">What it does</a></li>
+        <li><a href="/receipts/">Proof</a></li>
         <li><a href="/faq/">Questions</a></li>
         <li><a href="https://play.google.com/store/apps/details?id=app.meringo&amp;referrer=utm_source%3Dmeringo.app%26utm_medium%3Dweb%26utm_campaign%3Dsite_nav" target="_blank" rel="noopener">Get it</a></li>
       </ul>
@@ -438,49 +442,62 @@ html {
   <div class="h-wrap"><p>Giveaway, US only, 18+: win a sealed Moondrop Old Fashioned. Free to enter until Monday, January 11. <a class="h-link" href="/giveaway/">Rules and how to enter</a></p></div>
 </aside>
 
-<!-- ─── HERO: the ledger ─── -->
+<!-- ─── HERO: the ledger, with Now Playing beside it ─── -->
 <section class="m-hero h-plate" id="hero">
   <div class="h-wrap">
-    <h1 class="h-h1 m-h1">Android can resample your music before your DAC hears it. With a USB DAC, Meringo can skip that path entirely — and let you capture the receipt.</h1>
-    <p class="h-lead m-lead">Plug in a USB DAC or dongle and Meringo can drive it directly, setting it to each track's native rate. A rate the DAC can't play is refused, never converted. Then Meringo hashes what it shipped, so you can check the math yourself.</p>
-    <div class="m-receipt">
-      <p class="h-stamp">A real receipt from Meringo 1.28.5: a 24-bit/96 kHz FLAC sent to a Qudelix 5K. <a class="h-link" href="/verify/">Check it yourself</a></p>
+    <h1 class="h-h1 m-h1">For the music you own.</h1>
+    <p class="h-lead m-lead">Meringo plays the files on your phone and the albums on your Jellyfin or Subsonic server, through the earbuds you already have. Add a USB DAC and it can show its work: a receipt of what it sent, matched byte for byte against your file.</p>
+    <div class="m-receipt" id="receipt">
+      <p class="h-stamp">A real receipt from Meringo 1.28.5: a 24-bit/96 kHz FLAC sent to a Qudelix 5K, measured as it left the app. <a class="h-link" href="/verify/">How to check one</a></p>
       <table class="h-ledger m-ledger">
-        <tr><th scope="row">Sent to your DAC</th><td class="m-where">iso pipe → DAC endpoint</td><td>cb459147…295adf</td></tr>
-        <tr><th scope="row">Re-decoded from the file</th><td class="m-where">same file, re-decoded</td><td>cb459147…295adf</td></tr>
-        <tr><th scope="row">Result</th><td colspan="2" class="h-verdict">BIT-IDENTICAL ✓</td></tr>
+        <tr><th scope="row">Sent to your DAC</th><td>cb459147…295adf</td></tr>
+        <tr><th scope="row">Re-decoded from the file</th><td>cb459147…295adf</td></tr>
+        <tr><th scope="row">Result</th><td class="h-verdict">BIT-IDENTICAL ✓</td></tr>
       </table>
       <div class="m-foot">
         <a class="h-btn" href="https://play.google.com/store/apps/details?id=app.meringo&amp;referrer=utm_source%3Dmeringo.app%26utm_medium%3Dweb%26utm_campaign%3Dhome_hero" target="_blank" rel="noopener">Get it on Google Play</a>
         <p class="m-price">Free to install, with a seven-day full trial. Then <b>$9.99, once.</b> No subscription.</p>
       </div>
     </div>
+    <figure class="h-exhibit m-shot">
+      <picture><source srcset="assets/screens/now_playing.webp" type="image/webp"><img src="assets/screens/now_playing.png" decoding="async" width="750" height="1334" alt="Meringo&rsquo;s Now Playing screen, 23 seconds into a variation by Bach. The album art is the opening bars of its score. Below the title and Kimiko Ishizaka&rsquo;s name, the badge reads OFFLOAD, then FLAC 24-bit, 96 kHz, on this device. Lyrics and five rating stars sit under it, with buttons for the equalizer, Sonic Match, the queue and the sleep timer along the top."></picture>
+      <figcaption class="h-stamp">Now Playing in Meringo 1.37.0, with no DAC plugged in. The music is Kimiko Ishizaka&rsquo;s public-domain recording of the Goldberg Variations.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="m-label">
+<section class="m-label" id="what-it-does" aria-label="What it does">
   <div class="h-wrap">
     <dl>
-      <dt>Plays</dt><dd>Your FLAC and ALAC files, and a library on Jellyfin or on a Subsonic-compatible server.</dd>
-      <dt>Runs on</dt><dd>Android 13 or newer, on a phone or a DAP.</dd>
-      <dt>Needs</dt><dd>Nothing extra to play. For the receipt, a USB DAC or dongle (receipted on a <a class="h-link m-nw" href="/dac/fosi-ds2/">Fosi DS2</a>, a <a class="h-link m-nw" href="/dac/qudelix-5k/">Qudelix 5K</a> and a <a class="h-link m-nw" href="/dac/jcally-jm6-pro/">Jcally JM6 Pro</a>).</dd>
+      <dt>Plays</dt><dd>FLAC, ALAC, WAV, MP3, AAC, Opus and Vorbis files, and a library on Jellyfin or on a Subsonic-compatible server. It can&rsquo;t download albums from your server yet.</dd>
+      <dt>Every day</dt><dd>Gapless albums, lyrics, star ratings, a sleep timer, smart playlists and a home-screen widget.</dd>
+      <dt>Sound</dt><dd>An equalizer with measured corrections for hundreds of headphones, on earbuds or through a DAC. It changes the sound, so with it on playback isn&rsquo;t bit-perfect, and Now Playing says so.</dd>
+      <dt>In the car</dt><dd>Android Auto, with voice, for the music on your phone. Server albums don&rsquo;t show there, but they do play over Bluetooth.</dd>
+      <dt>Finds</dt><dd>Music on your phone that sounds like the song playing, and moods worked out from the sound itself, such as Dark &amp; Bold.</dd>
+      <dt>Runs on</dt><dd>Android 13 or newer, on a phone or a portable music player. Nothing else needed.</dd>
+      <dt>With a DAC</dt><dd>Your volume keys turn down the DAC itself. If it has no volume control, Meringo asks before it plays at full level.</dd>
+      <dt>To prove it</dt><dd>A USB DAC or dongle. Yours will probably do. Receipts so far: <a class="h-link m-nw" href="/dac/fosi-ds2/">Fosi DS2</a>, <a class="h-link m-nw" href="/dac/qudelix-5k/">Qudelix 5K</a> and <a class="h-link m-nw" href="/dac/jcally-jm6-pro/">Jcally JM6 Pro</a>.</dd>
     </dl>
   </div>
 </section>
 
-<!-- ─── DIAGNOSTICS, VERIFY ─── -->
-<section class="h-chapter m-ch" id="receipt">
+<!-- ─── THE FOUR CHAPTERS, with the proof after the first ─── -->
+<section class="h-chapter m-ch" id="chapter-1">
   <div class="h-wrap m-ch-in">
     <div class="m-ch-copy">
-      <p class="h-chapter-label">Diagnostics</p>
-      <h2 class="h-h2">What the device actually reports.</h2>
+      <p class="h-chapter-label">Ch. 01 — The Library</p>
+      <h2 class="h-h2">Two lenses. One library.</h2>
       <div class="h-prose">
-        <p>Open <code>Settings &rarr; Audio diagnostics</code> on any Meringo build and the screen reads back exactly what the engine sees: device tier (LEAN / BALANCED / FLAGSHIP), RAM ceiling, CPU core count, USB-DAC presence, manufacturer, model, Android level, ABI. The buffer profile, the visualizer policy, the thermal-aware worker batch limits — every one of those numbers is derived from these values at cold start.</p>
-        <p>The screenshot is a real readout from a FiiO M21. Quote it in a support ticket and the values are reproducible cold start to cold start — same hardware, same readout, no telemetry round-trip required to produce them. Being honest about the bits begins with being honest about the silicon they're running on.</p>
+        <p>The library has two views, called lenses. <strong>On device</strong> shows the files on your phone. <strong>Server</strong> shows what&rsquo;s on Jellyfin, on a server that speaks the Subsonic or OpenSubsonic API, or both.</p>
+        <p>Each lens stands on its own: you search and sort the one you&rsquo;re in. But when the same recording lives in more than one place, Meringo collapses the duplicate: <em>on device wins over Jellyfin wins over Subsonic</em>, matched by MusicBrainz ID, ISRC or tags, and by the sound itself when the tags disagree. An <code>&#8853; Also on the server</code> banner on the Album page tells you when the other lens holds a copy too, and switches to it in one tap. Every album carries its quality: <code>ULTRA</code> for 24-bit at 88.2 kHz and up, <code>HD</code> for the rest of hi-res, <code>LOSSLESS</code> for CD quality.</p>
+        <h3 class="h-h3 m-sub" id="showcase-servers">Jellyfin. Or a server that speaks Subsonic.</h3>
+        <p>Two paths into the same shared library. Meringo asks the server for the file itself, not a converted copy, and it keeps a sign-in token or a hash, <em>never your password</em>. URL, username, password, Connect. Set it once. Two things it can&rsquo;t do yet: save server albums to your phone, or show the playlists you made on the server.</p>
+        <p>Connect both at the same time if you have both. The library collapses twin recordings to a single entry across all three sources (on device + Jellyfin + Subsonic) using the MusicBrainz &rarr; ISRC &rarr; metadata tuple &rarr; Chromaprint match chain. Same dedup rules everywhere.</p>
       </div>
     </div>
     <figure class="h-exhibit m-exhibit">
-      <picture><source srcset="assets/screens/diagnostics.webp" type="image/webp"><img src="assets/screens/diagnostics.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Diagnostics — Device Capabilities: Tier LEAN, RAM 3646 MB, 8 CPU cores, Is DAP Yes, Is FiiO Yes, USB DAC No, AGSL shaders No, Live blur No. Build: Manufacturer QUALCOMM, Brand qti, Model FiiO M21, Product / Device bengal_515, Hardware qcom, Android 13 (API 33), ABI arm64-v8a"></picture>
+      <picture><source srcset="assets/screens/library_albums.webp" type="image/webp"><img src="assets/screens/library_albums.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library — ‘On device’ lens selected against ‘Server’, 406 albums in a 2-column grid sorted by artist. Pearl Jam’s ‘Yield’ carries a LOSSLESS chip, Phoebe Bridgers’ ‘Punisher’ an ULTRA chip, each above a teal identity-match bar reading 100%"></picture>
+      <figcaption class="h-stamp">The Library on the On device lens: 406 albums, sorted by artist.</figcaption>
     </figure>
   </div>
 </section>
@@ -514,27 +531,6 @@ html {
 
 <span class="pf-ok">  BIT-IDENTICAL ✓</span></pre>
       <figcaption class="h-stamp">Real capture · Qudelix 5K · 24/96 · 1.28.5 — reproduce your own in ~3 min</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ─── THE FOUR CHAPTERS ─── -->
-<section class="h-chapter m-ch" id="chapter-1">
-  <div class="h-wrap m-ch-in">
-    <div class="m-ch-copy">
-      <p class="h-chapter-label">Ch. 01 — The Library</p>
-      <h2 class="h-h2">Two lenses. One library.</h2>
-      <div class="h-prose">
-        <p>Meringo gives you a dual-lens library: an <strong>On device</strong> lens for your local FLAC and ALAC files, and a <strong>Server</strong> lens that spans Jellyfin and servers that speak the Subsonic or OpenSubsonic API.</p>
-        <p>Each lens stands on its own — toggle, search, and sort within the world you're in. But when the same recording lives on more than one source, Meringo collapses the duplicate intelligently: <em>on device wins over Jellyfin wins over Subsonic</em>, matched by MusicBrainz Recording ID, ISRC, a metadata tuple, or an acoustic-fingerprint twin link when the tags disagree. An <code>&#8853; Also on the server</code> banner on the Album page tells you when the other lens holds a copy too — and offers a one-tap switch to it. Quality chips on every album — <code>ULTRA</code> for 24-bit at 88.2 kHz and up, <code>HD</code> for the rest of hi-res, <code>LOSSLESS</code> for CD-spec — round out the rack at a glance.</p>
-        <h3 class="h-h3 m-sub" id="showcase-servers">Jellyfin. Or a server that speaks Subsonic.</h3>
-        <p>Two paths into the same shared library. Meringo asks the server for the file itself, not a converted copy, and it keeps a sign-in token or a hash, <em>never your password</em>. URL, username, password, Connect. Set it once. Two things it can&rsquo;t do yet: save server albums to your phone, or show the playlists you made on the server.</p>
-        <p>Connect both at the same time if you have both. The library collapses twin recordings to a single entry across all three sources (on device + Jellyfin + Subsonic) using the MusicBrainz &rarr; ISRC &rarr; metadata tuple &rarr; Chromaprint match chain. Same dedup rules everywhere.</p>
-      </div>
-    </div>
-    <figure class="h-exhibit m-exhibit">
-      <picture><source srcset="assets/screens/library_albums.webp" type="image/webp"><img src="assets/screens/library_albums.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library — ‘On device’ lens selected against ‘Server’, 406 albums in a 2-column grid sorted by artist. Pearl Jam’s ‘Yield’ carries a LOSSLESS chip, Phoebe Bridgers’ ‘Punisher’ an ULTRA chip, each above a teal identity-match bar reading 100%"></picture>
-      <figcaption class="h-stamp">The Library on the On device lens: 406 albums, sorted by artist.</figcaption>
     </figure>
   </div>
 </section>
@@ -809,19 +805,49 @@ html {
   </div>
 </section>
 
-<!-- ─── QUESTIONS: six here, all sixteen at /faq/ ─── -->
+<!-- ─── QUESTIONS: six here, all twenty-one at /faq/ ─── -->
 <section class="h-chapter m-faq" id="faq">
   <div class="h-wrap">
     <p class="h-chapter-label">Asked &amp; Answered</p>
     <h2 class="h-h2">A few things worth knowing.</h2>
     <div class="m-faq-list">
-      <details class="h-details" id="faq-dsd">
-        <summary>Does Meringo play DSD (.dsf / .dff) files?</summary>
+      <details class="h-details" id="faq-dac">
+        <summary>What is a DAC, and do I need one?</summary>
         <div class="h-prose">
-          <p>Meringo is a PCM-first player by design — built for listeners who want total control over their signal chain. The EQ engine processes audio in 64-bit double precision (IEEE 754 binary64), so every band, every gain change, every output adjustment stays mathematically clean end-to-end. That precision is what DSD fundamentally can't offer: it's a 1-bit sigma-delta delivery format, and the moment you apply DSP to it, it must be converted to PCM anyway — at which point you've lost what made it DSD.</p>
-          <p>In practice, almost every commercial DSD release is a delivery container layered on top of a PCM master. Recording and mastering happens in PCM (often DXD at very high sample rates). A 24/96 or 24/192 FLAC of the same master sounds effectively identical and weighs roughly a quarter as much on disk.</p>
-          <p>DSD over PCM (DoP) is a real protocol — DSD bits wrapped inside PCM frames over USB Audio — and it's how Meringo is built to hand DSD to an external DAC that can decode it natively: DSD64, DSD128 and DSD256 via DoP, for DACs on a built-in list of DSD-capable models. It doesn't bypass the precision constraint, though: the moment you apply any DSP to the unwrapped stream, you're back to PCM math. What Meringo won't do is force DSD onto hardware that can't take it — the M21 I tune against routes its onboard ES9219MQ DACs from PCM regardless, so on-device DSD would mean a silent conversion behind your back. So the on-device path stays PCM-and-FLAC, and the DoP carriage opens only when a capable DAC is attached.</p>
-          <p>For practical purposes: if you have <code>.dsf</code> or <code>.dff</code> files in your library, Meringo's scanner indexes them and labels them lossless on the format strip — you'll see them sitting next to your FLACs. Tap a DSD track on the M21 (or another Snapdragon 680-class device) and the route surfaces an unsupported-format error rather than play. Plug in an external USB DAC that decodes DSD natively and is on that list — the iFi hip-dac 2 is one — and the path is built to open; Meringo hands the stream to the DAC and lets its onboard decoder do the work. We have not measured that path on any DAC, so there is no receipt for it yet.</p>
+          <p>A DAC turns the numbers in a music file into the signal your headphones play. Your phone already has one inside, and so does every pair of Bluetooth earbuds. A USB DAC is a separate one that plugs into the phone&rsquo;s USB port and takes wired headphones.</p>
+          <p>You don&rsquo;t need one to use Meringo. It plays through your phone&rsquo;s speaker or your earbuds like any other player, with the same library, lyrics and equalizer. A USB DAC adds the part this site makes a fuss about: Meringo can drive it directly instead of going through Android&rsquo;s mixer, and can hand you <a href="/receipts/">a receipt</a> of what it sent.</p>
+        </div>
+      </details>
+      <details class="h-details" id="faq-any-dac">
+        <summary>Will my DAC work if it isn&rsquo;t listed?</summary>
+        <div class="h-prose">
+          <p>Probably. Meringo doesn&rsquo;t need to know your model. If the DAC speaks standard USB audio, Meringo sets it to your track&rsquo;s sample rate, reads back what the DAC says it did, and plays. Three have a published receipt so far: the <a href="/dac/fosi-ds2/">Fosi DS2</a>, the <a href="/dac/qudelix-5k/">Qudelix 5K</a> and the <a href="/dac/jcally-jm6-pro/">Jcally JM6 Pro</a>.</p>
+          <p>If your DAC can&rsquo;t play a track&rsquo;s sample rate, Meringo skips that track and tells you why, rather than converting it. One known bad fit is Apple&rsquo;s USB-C headphone adapter. On a phone, Meringo plays that one through Android instead.</p>
+          <p>The trial runs seven days, so you can find out with your own DAC before you pay anything.</p>
+        </div>
+      </details>
+      <details class="h-details" id="faq-volume">
+        <summary>What controls the volume?</summary>
+        <div class="h-prose">
+          <p>On the phone&rsquo;s speaker, earbuds or Bluetooth, Android does, as with any app.</p>
+          <p>When Meringo drives a USB DAC directly, your volume keys move the DAC&rsquo;s own volume control, and the music&rsquo;s numbers are left alone. Each time you connect one it starts very quiet, no louder than &minus;54&nbsp;dB, so you turn it up and not down.</p>
+          <p>Some small dongles have no volume control at all. Those play at full level, and neither Android nor Meringo can turn them down, even at zero. The first time Meringo meets one, it holds the music and asks you. Turn your amp or headphones down before you say yes, or unplug.</p>
+        </div>
+      </details>
+      <details class="h-details" id="faq-difference">
+        <summary>My player already drives my DAC. What&rsquo;s different?</summary>
+        <div class="h-prose">
+          <p>Maybe nothing you need. If your player drives the DAC itself and you never wonder whether it does it right, you have what you came for.</p>
+          <p>What Meringo adds is a way to check. Turn on <strong>Verified Capture</strong> and it hashes every byte it sent to the DAC, hashes your file decoded a second time, and shows you both. We looked in October 2026 and found no other player that hands you a receipt like that.</p>
+          <p>While a track plays, one badge says what is happening to the sound: <code>BIT-PERFECT</code>, or the reason it isn&rsquo;t, such as <code>EQd</code> or <code>RESAMPLED</code>. And <strong>Blind Duel</strong> tests whether you can really hear the difference between two of your own tunings. When you can&rsquo;t, it says so.</p>
+          <p>The trial is seven days. Play the same files in both and see which one you reach for.</p>
+        </div>
+      </details>
+      <details class="h-details" id="faq-server">
+        <summary>What works with my Jellyfin or Subsonic server?</summary>
+        <div class="h-prose">
+          <p>Works today: browsing and searching your server&rsquo;s library, gapless albums, lyrics from Jellyfin, and the file itself rather than a converted copy. If the server converts it anyway, the badge says <code>TRANSCODED</code>.</p>
+          <p>Doesn&rsquo;t work yet: saving server albums to your phone, the playlists you made on the server, sending your ratings and plays back to it, and casting to a speaker. In the car, Android Auto shows only the music on your phone, but server albums still play over Bluetooth.</p>
         </div>
       </details>
       <details class="h-details" id="faq-android-auto">
@@ -833,41 +859,13 @@ html {
           <p>One honest caveat: head units cache the browse tree hard. Straight after an update a stale shelf can play a single track instead of its list until the car refreshes its copy &mdash; reconnecting the phone clears it.</p>
         </div>
       </details>
-      <details class="h-details" id="faq-install">
-        <summary>How do I install Meringo? Is it on the Play Store?</summary>
-        <div class="h-prose">
-          <p>Yes — Meringo is on the Google Play Store. New users get a 7-day free trial of the full app, then $9.99, once. No subscription, no ads, no premium tier locked behind a second purchase.</p>
-          <p>If you switch phones or reinstall later, your purchase restores automatically — Google tracks the entitlement against the Google account you bought with. <strong>Settings &rarr; Purchase &rarr; Restore purchase</strong> if it doesn't trigger on its own.</p>
-          <p>If you'd rather just follow along — or chat about audio gear, bug reports, feature ideas — email Adam directly at <a href="mailto:support@meringo.app">support@meringo.app</a>.</p>
-        </div>
-      </details>
-      <details class="h-details" id="faq-devices">
-        <summary>Why is Meringo "built for FiiO M21"? Does it run on other devices?</summary>
-        <div class="h-prose">
-          <p>Meringo runs on any Android device that meets the minimum requirements (Android 13, API 33). The M21 is what every release is verified and tuned against — the audio engine, scan strategy, and UI density are all calibrated for its Snapdragon 680 / 4&nbsp;GB RAM target and ~360&nbsp;dp screen width.</p>
-          <p>Early users have reported it working well on the Jade Audio JM21 (FiiO's sister-brand entry-level DAP — similar Snapdragon audio substrate). Other DAPs should run it, but compatibility isn't a guarantee until I have hands on a unit.</p>
-        </div>
-      </details>
-      <details class="h-details" id="faq-iphone">
-        <summary>Is there an iPhone version of Meringo?</summary>
-        <div class="h-prose">
-          <p>No, and the reason is structural. Meringo's claim is a SHA-256 of the bytes it sent to your DAC, and only the code doing the sending can compute that. Apple's Developer Technical Support has said in writing that general USB communication is not possible for an iPhone app, so an iPhone Meringo would have nothing to hash and no receipt to hand you. Apple's words, what an iPhone player can and cannot show you, and what to do instead are at <a href="/iphone/">meringo.app/iphone</a>.</p>
-        </div>
-      </details>
-      <details class="h-details" id="faq-resample">
-        <summary>Does Meringo ever resample my audio?</summary>
-        <div class="h-prose">
-          <p>Meringo itself never resamples unless you turn on Force output sample rate. It asks for each file's native rate; when the hardware can't take it, the badge says <code>RESAMPLED</code>, and over USB Direct the track is refused rather than converted. Phones default to offload, where Android picks the rate, and Bluetooth always re-encodes.</p>
-          <p><strong>Settings &rarr; Audio &rarr; Advanced output settings &rarr; Force output sample rate</strong> is the opt-in alternative — it pins the AudioTrack to a single rate (88.2, 96, 176.4, 192, 352.8, or 384&nbsp;kHz) and has Meringo's polyphase Kaiser-windowed sinc resampler convert every track to it in 64-bit double precision before output. The trade-off is named directly on the Now Playing route badge: <code>INTERNAL SRC</code> replaces <code>BIT-PERFECT</code> because resampling is mathematical interpolation, not bit-identity.</p>
-          <p>Audiophiles who prefer a single stable DAC clock across an entire session over per-track HAL renegotiation choose it. Everyone else leaves it off. On the <strong>USB Direct</strong> path, if an external DAC is locked to a rate it won't switch to your file's native rate, Meringo refuses the track — a banner names the DAC and the rate it's stuck at — rather than silently resampling it behind your back; USB Direct never resamples. Over <strong>Bluetooth</strong> the stream is always re-encoded by the OS, so that path can never be bit-perfect and the route badge simply reads <code>Bluetooth</code>.</p>
-        </div>
-      </details>
     </div>
     <p class="m-more-link"><a class="h-link" href="/faq/">Every question, on one page</a></p>
     <div class="h-prose">
       <h3 class="h-h3 m-sub">Longer answers, about Android and USB DACs</h3>
       <p>&rarr; <a href="/usb-dac-android-app/">What Android app should I use with my USB DAC?</a></p>
       <p>&rarr; <a href="/does-android-resample/">Does Android resample my music?</a></p>
+      <p>&rarr; <a href="/check-bit-perfect/">How do I check if my player is bit-perfect?</a></p>
       <p>&rarr; <a href="/android-14-usb-lossless/">What Android 14&rsquo;s &ldquo;USB lossless&rdquo; actually means</a></p>
       <p>&rarr; <a href="/usb-dacs-that-show-the-rate/">Which USB DACs show the rate they receive?</a></p>
     </div>
@@ -878,9 +876,9 @@ html {
 <section class="h-band m-band" id="get-app">
   <div class="h-wrap">
     <p class="h-chapter-label">Available now · Google Play</p>
-    <h2 class="h-h2">Your music. Exactly as recorded.</h2>
+    <h2 class="h-h2">Try it on your own music.</h2>
     <p class="m-band-price">Free to install, with a seven-day full trial. Then <b>$9.99, once.</b> No subscription.</p>
-    <p class="m-band-req">Meringo runs on any Android device meeting the minimum requirements (Android 13, API 33). Tuned for the FiiO M21 target.</p>
+    <p class="m-band-req">Nothing is charged unless you buy. After the seven days the app stops at its purchase screen, and your library, playlists and receipts are kept. Meringo runs on any Android device meeting the minimum requirements (Android 13, API 33). Tuned for the FiiO M21 target.</p>
     <p class="m-band-act"><a class="h-btn" href="https://play.google.com/store/apps/details?id=app.meringo&amp;referrer=utm_source%3Dmeringo.app%26utm_medium%3Dweb%26utm_campaign%3Dhome_getapp" target="_blank" rel="noopener">Get it on Google Play</a> <a class="h-link" href="/faq/">Read the FAQ</a></p>
     <p class="h-meta">Support: <a href="mailto:support@meringo.app">support@meringo.app</a></p>
   </div>

@@ -33,6 +33,8 @@
   .page pre { overflow: visible; white-space: pre-wrap; border-color: #000; }
   .rcard, .pair-callout, .page dl.fields > div { border-color: #000; break-inside: avoid; }
 }
+  /* The Diagnostics capture, at a phone's width like the captures on home */
+  .page .device { max-width: 320px; margin-top: var(--space-6); }
 </style>
 </head>
 <body>
@@ -47,8 +49,8 @@
     </a>
     <nav class="h-nav" aria-label="Site">
       <ul>
-        <li><a href="/verify/" aria-current="page">Verify</a></li>
-        <li><a href="/receipts/">Receipts</a></li>
+        <li><a href="/#what-it-does">What it does</a></li>
+        <li><a href="/receipts/">Proof</a></li>
         <li><a href="/faq/">Questions</a></li>
         <li><a href="https://play.google.com/store/apps/details?id=app.meringo&amp;referrer=utm_source%3Dmeringo.app%26utm_medium%3Dweb%26utm_campaign%3Dsite_nav" target="_blank" rel="noopener">Get it</a></li>
       </ul>
@@ -204,6 +206,13 @@ ffmpeg -i track.flac -f s16le - | md5sum</code></pre>
     If you find a receipt this method can't reproduce, that's a bug in the proof and we want it:
     <a href="mailto:support@meringo.app">support@meringo.app</a>.
   </p>
+
+  <h2>What the device actually reports</h2>
+  <p>Open <code>Settings &rarr; Audio diagnostics</code> on any Meringo build and the screen reads back exactly what the engine sees: device tier (LEAN / BALANCED / FLAGSHIP), RAM ceiling, CPU core count, USB-DAC presence, manufacturer, model, Android level, ABI. The buffer profile, the visualizer policy, the thermal-aware worker batch limits — every one of those numbers is derived from these values at cold start.</p>
+  <p>The screenshot is a real readout from a FiiO M21. Quote it in a support ticket and the values are reproducible cold start to cold start — same hardware, same readout, no telemetry round-trip required to produce them. Being honest about the bits begins with being honest about the silicon they're running on.</p>
+  <figure class="h-exhibit device">
+    <picture><source srcset="/assets/screens/diagnostics.webp" type="image/webp"><img src="/assets/screens/diagnostics.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Diagnostics — Device Capabilities: Tier LEAN, RAM 3646 MB, 8 CPU cores, Is DAP Yes, Is FiiO Yes, USB DAC No, AGSL shaders No, Live blur No. Build: Manufacturer QUALCOMM, Brand qti, Model FiiO M21, Product / Device bengal_515, Hardware qcom, Android 13 (API 33), ABI arm64-v8a"></picture>
+  </figure>
 </main>
 
 <footer class="h-footer">
