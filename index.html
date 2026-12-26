@@ -28,7 +28,7 @@
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Music Player",
   "operatingSystem": "Android",
-  "description": "Bit-perfect music player for Android phones and DAPs. It can drive a USB DAC or dongle directly — off Android's resampling path — and hand you a SHA-256 receipt for what it shipped. Hardware-first audio engineering, on-device acoustic fingerprinting, a parametric EQ workbench, and a dual-lens library spanning local files and Jellyfin / Subsonic servers.",
+  "description": "Bit-perfect music player for Android phones and DAPs. It can drive a USB DAC or dongle directly — off Android's resampling path — and hand you a SHA-256 receipt for what it shipped. Hardware-first audio engineering, on-device acoustic fingerprinting, a parametric EQ workbench, and one library spanning local files and Jellyfin / Subsonic servers.",
   "publisher": {
     "@type": "Organization",
     "name": "Meringo Labs LLC",
@@ -486,18 +486,18 @@ html {
   <div class="h-wrap m-ch-in">
     <div class="m-ch-copy">
       <p class="h-chapter-label">Ch. 01 — The Library</p>
-      <h2 class="h-h2">Two lenses. One library.</h2>
+      <h2 class="h-h2">Two tabs. One library.</h2>
       <div class="h-prose">
-        <p>The library has two views, called lenses. <strong>On device</strong> shows the files on your phone. <strong>Server</strong> shows what&rsquo;s on Jellyfin, on a server that speaks the Subsonic or OpenSubsonic API, or both.</p>
-        <p>Each lens stands on its own: you search and sort the one you&rsquo;re in. But when the same recording lives in more than one place, Meringo collapses the duplicate: <em>on device wins over Jellyfin wins over Subsonic</em>, matched by MusicBrainz ID, ISRC or tags, and by the sound itself when the tags disagree. An <code>&#8853; Also on the server</code> banner on the Album page tells you when the other lens holds a copy too, and switches to it in one tap. Every album carries its quality: <code>ULTRA</code> for 24-bit at 88.2 kHz and up, <code>HD</code> for the rest of hi-res, <code>LOSSLESS</code> for CD quality.</p>
+        <p>The library has two tabs. <strong>On device</strong> shows the files on your phone. <strong>Server</strong> shows what&rsquo;s on Jellyfin, on a server that speaks the Subsonic or OpenSubsonic API, or both.</p>
+        <p>Each tab stands on its own: you search and sort the one you&rsquo;re in. But when the same recording lives in more than one place, Meringo collapses the duplicate: <em>on device wins over Jellyfin wins over Subsonic</em>, matched by MusicBrainz ID, ISRC or tags, and by the sound itself when the tags disagree. An <code>&#8853; Also on the server</code> banner on the Album page tells you when the other tab holds a copy too, and switches to it in one tap. Every album carries its quality: <code>ULTRA</code> for 24-bit at 88.2 kHz and up, <code>HD</code> for the rest of hi-res, <code>LOSSLESS</code> for CD quality.</p>
         <h3 class="h-h3 m-sub" id="showcase-servers">Jellyfin. Or a server that speaks Subsonic.</h3>
         <p>Two paths into the same shared library. Meringo asks the server for the file itself, not a converted copy, and it keeps a sign-in token or a hash, <em>never your password</em>. URL, username, password, Connect. Set it once. Two things it can&rsquo;t do yet: save server albums to your phone, or show the playlists you made on the server.</p>
         <p>Connect both at the same time if you have both. The library collapses twin recordings to a single entry across all three sources (on device + Jellyfin + Subsonic) using the MusicBrainz &rarr; ISRC &rarr; metadata tuple &rarr; Chromaprint match chain. Same dedup rules everywhere.</p>
       </div>
     </div>
     <figure class="h-exhibit m-exhibit">
-      <picture><source srcset="assets/screens/library_albums.webp" type="image/webp"><img src="assets/screens/library_albums.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library — ‘On device’ lens selected against ‘Server’, 406 albums in a 2-column grid sorted by artist. Pearl Jam’s ‘Yield’ carries a LOSSLESS chip, Phoebe Bridgers’ ‘Punisher’ an ULTRA chip, each above a teal identity-match bar reading 100%"></picture>
-      <figcaption class="h-stamp">The Library on the On device lens: 406 albums, sorted by artist.</figcaption>
+      <picture><source srcset="assets/screens/library_albums.webp" type="image/webp"><img src="assets/screens/library_albums.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library — ‘On device’ tab selected against ‘Server’, 406 albums in a 2-column grid sorted by artist. Pearl Jam’s ‘Yield’ carries a LOSSLESS chip, Phoebe Bridgers’ ‘Punisher’ an ULTRA chip, each above a teal identity-match bar reading 100%"></picture>
+      <figcaption class="h-stamp">The Library on the On device tab: 406 albums, sorted by artist.</figcaption>
     </figure>
   </div>
 </section>
@@ -621,13 +621,13 @@ html {
         <p><strong>Deep Dive mode</strong> is the critical-listening posture: the ranked pool widens (20 &rarr; 50 candidates), the Radio tail grows (5 &rarr; 8), and every surviving match must carry at least one of those plain-English reasons — <em>a match the engine can't explain isn't a Deep Dive match.</em> On the audio side it switches in a defensive buffer profile, detaches the OS Visualizer's PCM tap, and pauses background analysis workers so the M21's cores aren't competing with the engine. A two-layer commitment to listening with intent.</p>
         <h3 class="h-h3 m-sub" id="chapter-7">Atmospheres</h3>
         <p><strong>Atmospheres</strong> sorts the tracks on your device, and the Jellyfin tracks you have played, by their actual audio character, not by metadata. Five mood classes — <strong>Lite Roast</strong> (bright, acoustic clarity), <strong>Fruity</strong> (complex harmonics — jazz, soul, bossa), <strong>Medium Roast</strong> (balanced indie/electronic), <strong>Dark &amp; Bold</strong> (heavy low-end, aggressive transients), <strong>Slow Drip</strong> (atmospheric, long-form) — derived deterministically from measured acoustic features: brightness, band energy, percussiveness, pulse clarity, dynamics, and a chromagram. File format plays no part. A mood has to win by a clear margin. When two are nearly tied, a MusicBrainz genre tag that points to one of them settles it; otherwise the track stays unclassified.</p>
-        <p>Stack mood &times; <strong>tempo</strong> (Slow 60-100 BPM, Mid 100-140, Fast 140-200, computed by onset autocorrelation on the same PCM extraction) and the library narrows to a coherent listening session. <em>Dark &amp; Bold</em> &times; Slow for a 2am session. <em>Lite Roast</em> &times; Mid for a morning walk. Each tile lens-scoped, each surfaced from the same on-device analysis pass that powers Sonic Match. Drones and sustained-tone tracks have no detectable BPM and stay unbucketed rather than being guessed at.</p>
+        <p>Stack mood &times; <strong>tempo</strong> (Slow 60-100 BPM, Mid 100-140, Fast 140-200, computed by onset autocorrelation on the same PCM extraction) and the library narrows to a coherent listening session. <em>Dark &amp; Bold</em> &times; Slow for a 2am session. <em>Lite Roast</em> &times; Mid for a morning walk. Each tile keeps to the tab you&rsquo;re in, and comes from the same on-device analysis pass that powers Sonic Match. Drones and sustained-tone tracks have no detectable BPM and stay unbucketed rather than being guessed at.</p>
         <p>Same file always produces the same tag. No recommendation lottery, no telemetry, no third-party classifier in the loop. The library knows what it sounds like because Meringo listened to it once, on your phone.</p>
       </div>
     </div>
     <figure class="h-exhibit m-exhibit">
-      <picture><source srcset="assets/screens/atmospheres.webp" type="image/webp"><img src="assets/screens/atmospheres.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library subtitled &lsquo;Ambient Intelligence&rsquo; — On device lens selected against Server, Atmospheres view-type active. Each mood is a card with its own colour and waveform glyph, a plain-language definition, and counts derived locally from each track&rsquo;s chromagram and measured audio features: Lite Roast &lsquo;Bright, dynamic, acoustic clarity · natural transients, unsquashed masters&rsquo; (1,110 tracks · 275 albums), Fruity &lsquo;Rich chords, syncopation, warm voicings&rsquo; (157 tracks · 102 albums), Dark &amp; Bold partially visible below"></picture>
-      <figcaption class="h-stamp">Atmospheres on the On device lens: each mood has its own card, a plain-language definition and a track count.</figcaption>
+      <picture><source srcset="assets/screens/atmospheres.webp" type="image/webp"><img src="assets/screens/atmospheres.png" loading="lazy" decoding="async" width="750" height="1334" alt="Meringo Library subtitled &lsquo;Ambient Intelligence&rsquo; — On device tab selected against Server, Atmospheres view-type active. Each mood is a card with its own colour and waveform glyph, a plain-language definition, and counts derived locally from each track&rsquo;s chromagram and measured audio features: Lite Roast &lsquo;Bright, dynamic, acoustic clarity · natural transients, unsquashed masters&rsquo; (1,110 tracks · 275 albums), Fruity &lsquo;Rich chords, syncopation, warm voicings&rsquo; (157 tracks · 102 albums), Dark &amp; Bold partially visible below"></picture>
+      <figcaption class="h-stamp">Atmospheres on the On device tab: each mood has its own card, a plain-language definition and a track count.</figcaption>
     </figure>
   </div>
 </section>
