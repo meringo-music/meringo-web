@@ -96,9 +96,9 @@ any other app.</p>
 here is a two-axis claim: sample rate and bit depth. Meringo's bit-perfect chip
 stays teal when the pipe is live and the DAC's negotiated rate matches the
 file. The format strip lights an amber warning the moment AudioFlinger
-resamples or truncates the signal, and the route badge reads INTERNAL SRC
-instead of BIT-PERFECT when you turn on Force Output Sample Rate, because
-resampling is mathematical interpolation, not bit-identity. When ReplayGain, a crossfade or
+resamples or truncates the signal. If you turn on Force Output Sample Rate, the
+badge says INTERNAL SRC instead of BIT-PERFECT while it's on, because the
+samples going to your DAC have been recalculated. When ReplayGain, a crossfade or
 concurrent audio changes the signal, the badge reads Scaled, Fading or Mixing in place of BIT-PERFECT, never a silent lie.</p>
   <p><strong>Can you check the claim without taking the app's word for it?</strong> This is the
 one most players cannot answer, and it is the reason we built the receipt
