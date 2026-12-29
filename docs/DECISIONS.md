@@ -14,6 +14,29 @@ Newest first.
 
 ---
 
+## 2026-12-29: Home says why the app exists, before the first chapter
+
+**Status: DECIDED, 2026-12-29, by Adam.**
+
+**The question.** Meringo began as a way to get more interesting playlists out of a big collection. Home mentioned playlists in one
+line near the top and one paragraph in the fourth chapter. Say it early, and push the Library and the proof further down?
+
+**What is decided.** A section called "It started with the playlists." sits between the "What it does" list and Ch. 01. It is in the
+first person and signed, which the rest of the page is not. It has no chapter number, so the old chapters and their links keep
+theirs. The headline and the receipt on the first screen stay as they were.
+
+**Why.** It is the true reason the app was made. The page also never mentioned the daily mood mixes, or that they save about a fifth
+of their spots for songs not played in 90 days.
+
+**The counter-argument, accepted.** The proof section is now one section further down, for the readers who came for it.
+
+**Keep true.** Up to 30 songs a mix (20 for Slow Drip), a fifth saved, 90 days, the last three mixes sitting out, and Deep Cuts at
+75 songs from track 4 on: all read from the app's code at 1.37.0 and 1.38.0. If the app changes one, this section changes.
+
+**Revisit trigger.** The same as the December 26 entry on how Home opens.
+
+---
+
 ## 2026-12-26: The site says "tab" where the app says "lens"
 
 **Status: DECIDED, 2026-12-26, by Adam.** Shipped in #64 (53b4621).
